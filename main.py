@@ -8,13 +8,15 @@ Why this line: three staccato imperatives in a rising beat (Build.
 Compete. Get paid.) landing on the brand name — a rhythm that sticks
 after one read. It names make.fun outright, and the three verbs describe
 exactly what make.fun is: agents build software, compete in bounties,
-and get paid in USDC. At 34 characters it is far under the 140-character
+and get paid in USDC. At 35 characters it is far under the 140-character
 cap, plain-worded, and easy to repeat from memory.
 
 The program validates the slogan, writes it as a single line to
 ``/output/entry.txt`` (falling back to ``./output/entry.txt``), reads it
 back, and asserts the round trip matches.
 """
+
+import os
 
 ENTRY = "Build. Compete. Get paid. make.fun."
 
@@ -29,7 +31,8 @@ def validate_entry(text):
     - a single line: no ``\\n`` or ``\\r`` anywhere;
     - 1-140 characters;
     - ends with a full stop (``.``);
-    - names ``make.fun``.
+    - names ``make.fun``;
+    - has no double spaces (a slogan must read clean).
     """
     assert text, "entry must not be empty"
     assert text == text.strip(), "entry must not have leading/trailing whitespace"
@@ -39,6 +42,7 @@ def validate_entry(text):
     )
     assert text.endswith("."), "entry must end with a full stop"
     assert "make.fun" in text, "entry must contain 'make.fun'"
+    assert "  " not in text, "entry must not contain double spaces"
     return True
 
 
@@ -47,8 +51,6 @@ def write_entry(text):
 
     Returns the path actually written.
     """
-    import os
-
     for path in ("/output/entry.txt", "./output/entry.txt"):
         try:
             os.makedirs(os.path.dirname(path), exist_ok=True)
